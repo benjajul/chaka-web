@@ -82,7 +82,7 @@ function setImage(src, name, dims, opts = {}) {
   IMG = src; IMGNAME = name; VECTOR = !!opts.vector; PROPIO = !!opts.propio;
   $('esFname').textContent = name; $('esFdims').textContent = dims;
   try { $('esThumb').src = src.toDataURL ? src.toDataURL('image/jpeg', .6) : src.src; } catch (e) { }
-  refresh(); if (!opts.silencio) guardar();
+  refresh(); if (!opts.silencio) guardar(); galeriaPendiente();
 }
 function loadDemo(silencio) { setImage(demoArt(), 'Diseño de ejemplo', '2400 × 1600 px · ejemplo CHAKA', { silencio }); }
 function leerArchivo(f) {
@@ -111,11 +111,11 @@ stage.addEventListener('drop', e => { leerArchivo(e.dataTransfer.files[0]); irPa
 /* ================================================================ área de impresión (canvas) */
 const fitMode = () => document.querySelector('[name=esFit]:checked').value;
 let zona = false;
-function compose(key) {
-  const [wc, hc] = P[key].print(), asp = wc / hc, M = 2048;
+function compose(key, o = {}) {
+  const [wc, hc] = o.area || P[key].print(), asp = wc / hc, M = o.max || 2048;
   const W = Math.round(asp >= 1 ? M : M * asp), H = Math.round(asp >= 1 ? M / asp : M);
   const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
-  const bg = $('esBg').value; if (bg !== 'none') { x.fillStyle = bg; x.fillRect(0, 0, W, H); }
+  const bg = o.bg || $('esBg').value; if (bg !== 'none') { x.fillStyle = bg; x.fillRect(0, 0, W, H); }
   if (IMG) {
     const iw = IMG.naturalWidth || IMG.width, ih = IMG.naturalHeight || IMG.height;
     const rot = +$('esRot').value, sw = rot % 180 ? ih : iw, sh = rot % 180 ? iw : ih, fit = fitMode(), k = +$('esScale').value / 100;
@@ -124,7 +124,7 @@ function compose(key) {
     const dw = (rot % 180 ? sy : sx) * iw * k, dh = (rot % 180 ? sx : sy) * ih * k;
     x.imageSmoothingQuality = 'high'; x.drawImage(IMG, -dw / 2, -dh / 2, dw, dh); x.restore();
   }
-  if (zona) {   // borde del área imprimible y zona segura (5 mm)
+  if (zona && !o.sinZona) {   // borde del área imprimible y zona segura (5 mm)
     const u = W / wc, circ = ['chapita', 'destapador', 'espejo'].includes(key);
     const lw = Math.max(6, W * .008); x.save();
     x.fillStyle = 'rgba(192,125,88,.16)'; if (circ) { x.beginPath(); x.arc(W / 2, H / 2, u * 3.45, 0, TAU); x.fill(); } else x.fillRect(0, 0, W, H);
@@ -359,7 +359,7 @@ function selectProduct(restaurando) {
   $('esTitle').textContent = P[k].name; mount(k); updateSpec(); if (!restaurando) guardar();
 }
 function refresh() { if (!cur) return; cur.refresh(compose(curKey)); updateSpec(); if (paso === 4) resumen(); }
-let tGuardar; const refreshG = () => { refresh(); clearTimeout(tGuardar); tGuardar = setTimeout(guardar, 400); };
+let tGuardar; const refreshG = () => { refresh(); clearTimeout(tGuardar); tGuardar = setTimeout(guardar, 400); galeriaPendiente(); };
 
 $('esProds').addEventListener('change', () => selectProduct());
 $('esVariant').addEventListener('change', () => { mount(curKey, curKey === 'funda' ? undefined : false); updateSpec(); guardar(); });
@@ -497,6 +497,82 @@ function restaurar() {
   ['scale', 'ox', 'oy', 'rot', 'bg', 'edge', 'calor'].forEach(k => { const el = $('es' + k[0].toUpperCase() + k.slice(1)); if (s[k] != null) el.value = s[k]; });
   if (s.fondo) document.querySelector(`.es-fondos [data-fondo=${s.fondo}]`)?.click();
   paso = s.paso || 1; return true;
+}
+
+/* ================================================================ galería «Así se ven en foto» con el diseño del cliente
+   Cada foto viene con 4 capas renderizadas en Blender (herramientas/generador-mockups/pases_galeria.py):
+   _p producto sin impresión · _b área en blanco · _n área en negro · _uv coordenadas del área por píxel (12 bits).
+   foto = p + alfa × (n + diseño × (b − n) − p). Todo se calcula aquí: el diseño no sale del navegador. */
+const GAL = { taza: 'taza', tazon: 'tazon', taza_magica_caliente: 'magica', schopero: 'schopero', lienzo: 'lienzo', chapita: 'chapita',
+  llavero_destapador: 'destapador', llavero_espejo: 'espejo', mousepad: 'mousepad', funda: 'funda', polera: 'polera', poleron: 'poleron', frasco: 'frasco' };
+const AREA_GAL = { lienzo: [30, 40], funda: [35, 25] };
+const capas = {};
+let galSucia = false, galVisible = false, galVista = 'tuyo', tGal;
+const figs = [...document.querySelectorAll('.galeria figure[data-k]')];
+const leerImg = src => new Promise((ok, mal) => { const im = new Image(); im.onload = () => { const c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight; const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(im, 0, 0); ok(x.getImageData(0, 0, c.width, c.height)); }; im.onerror = mal; im.src = src; });
+function cargarCapas(k) {
+  return capas[k] || (capas[k] = Promise.all(['p', 'b', 'n'].map(c => leerImg(`estudio/galeria/${k}_${c}.jpg`)).concat(leerImg(`estudio/galeria/${k}_uv.png`)))
+    .then(([p, b, n, uv]) => ({ p, b, n, uv })).catch(() => { delete capas[k]; return null; }));
+}
+function disenoGaleria(k) {
+  const prod = GAL[k];
+  let c = compose(prod, { area: AREA_GAL[k], bg: prod === curKey ? $('esBg').value : P[prod].bg, sinZona: true, max: 1024 });
+  if (k === 'lienzo') {   // mismo despliegue que en Blender: cantos en espejo alrededor del frente
+    const W = c.width, H = c.height, m = Math.round(3.5 / 30 * W), e = document.createElement('canvas'); e.width = W + 2 * m; e.height = H + 2 * m; const x = e.getContext('2d');
+    x.fillStyle = '#F4F2EC'; x.fillRect(0, 0, e.width, e.height); x.drawImage(c, m, m);
+    x.save(); x.translate(m, 0); x.scale(-1, 1); x.drawImage(c, 0, 0, m, H, 0, m, m, H); x.restore();
+    x.save(); x.translate(W + 2 * m, 0); x.scale(-1, 1); x.drawImage(c, W - m, 0, m, H, 0, m, m, H); x.restore();
+    x.save(); x.translate(0, m); x.scale(1, -1); x.drawImage(e, 0, m, e.width, m, 0, 0, e.width, m); x.restore();
+    x.save(); x.translate(0, 2 * (H + m)); x.scale(1, -1); x.drawImage(e, 0, H, e.width, m, 0, H + m, e.width, m); x.restore();
+    c = e;
+  }
+  return c.getContext('2d').getImageData(0, 0, c.width, c.height);
+}
+function componerFoto(L, D, salida) {
+  const W = L.p.width, H = L.p.height, P0 = L.p.data, B = L.b.data, N = L.n.data, U = L.uv.data, d = D.data, dw = D.width, dh = D.height;
+  const out = salida.getContext('2d').createImageData(W, H), o = out.data;
+  for (let i = 0, n = W * H * 4; i < n; i += 4) {
+    const r = U[i], g = U[i + 1], bb = U[i + 2];
+    if (!(r | g | bb)) { o[i] = P0[i]; o[i + 1] = P0[i + 1]; o[i + 2] = P0[i + 2]; o[i + 3] = 255; continue; }
+    const u = (((r << 4) | (g >> 4)) - 1) / 4094, v = ((((g & 15) << 8) | bb) - 1) / 4094;
+    const fx = Math.min(dw - 1.001, Math.max(0, u * dw - .5)), fy = Math.min(dh - 1.001, Math.max(0, (1 - v) * dh - .5));
+    const x0 = fx | 0, y0 = fy | 0, ax = fx - x0, ay = fy - y0, j = (y0 * dw + x0) * 4, j2 = j + dw * 4;
+    const w00 = (1 - ax) * (1 - ay), w10 = ax * (1 - ay), w01 = (1 - ax) * ay, w11 = ax * ay;
+    const a = (d[j + 3] * w00 + d[j + 7] * w10 + d[j2 + 3] * w01 + d[j2 + 7] * w11) / 255;
+    for (let c = 0; c < 3; c++) {
+      const dc = a > 0 ? (d[j + c] * d[j + 3] * w00 + d[j + 4 + c] * d[j + 7] * w10 + d[j2 + c] * d[j2 + 3] * w01 + d[j2 + 4 + c] * d[j2 + 7] * w11) / (a * 255 * 255) : 0;
+      const conDis = N[i + c] + dc * (B[i + c] - N[i + c]);
+      o[i + c] = P0[i + c] + a * (conDis - P0[i + c]);
+    }
+    o[i + 3] = 255;
+  }
+  salida.width = W; salida.height = H; salida.getContext('2d').putImageData(out, 0, 0);
+}
+function galeriaPendiente() { galSucia = true; clearTimeout(tGal); tGal = setTimeout(actualizarGaleria, 700); }
+async function actualizarGaleria() {
+  if (!galSucia || !galVisible || !figs.length) return;
+  galSucia = false;
+  const propio = PROPIO && galVista === 'tuyo';
+  $('galEstado').hidden = !PROPIO;
+  $('galTitulo').textContent = propio ? 'Así se vería tu diseño en foto' : 'Así se ven en foto';
+  for (const f of figs) {
+    const k = f.dataset.k, cv2 = f.querySelector('canvas'), img = f.querySelector('img');
+    if (!propio || !GAL[k]) { cv2.hidden = true; img.hidden = false; f.classList.remove('tuyo'); continue; }
+    f.classList.add('cargando');
+    const L = await cargarCapas(k); if (!L) { f.classList.remove('cargando'); continue; }
+    if (galSucia) return;                      // cambió algo mientras cargaba: se recalcula de nuevo
+    componerFoto(L, disenoGaleria(k), cv2);
+    cv2.hidden = false; img.hidden = true; f.classList.add('tuyo'); f.classList.remove('cargando');
+    await new Promise(r => setTimeout(r, 0));  // deja respirar a la página entre foto y foto
+  }
+}
+if (figs.length) {
+  new IntersectionObserver(es => { galVisible = es.some(e => e.isIntersecting); if (galVisible) actualizarGaleria(); }, { rootMargin: '300px' }).observe(document.querySelector('.galeria'));
+  figs.forEach(f => {
+    const ir = () => { const prod = GAL[f.dataset.k] || (f.dataset.k === 'taza_magica_frio' ? 'magica' : null); if (!prod) return; document.querySelector(`[name=esProd][value=${prod}]`).checked = true; selectProduct(); irPaso(PROPIO ? 3 : 2); stage.scrollIntoView({ behavior: 'smooth', block: 'center' }); };
+    f.addEventListener('click', ir); f.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ir(); } });
+  });
+  $('galVer').addEventListener('click', () => { galVista = galVista === 'tuyo' ? 'ejemplo' : 'tuyo'; $('galVer').textContent = galVista === 'tuyo' ? 'Ver fotos de ejemplo' : 'Ver con mi diseño'; galSucia = true; actualizarGaleria(); });
 }
 
 /* ================================================================ arranque */

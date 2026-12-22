@@ -9,6 +9,7 @@ logos/                  ← logos oficiales del brandbook
 estudio/estudio.js      ← estudio 3D de la pestaña «Visualiza tu diseño» (#estudio)
 estudio/modelos/         ← modelos 3D (GLB comprimido) de los productos, los mismos de los renders
 estudio/fotos/          ← renders fotorrealistas de la galería «Así se ven en foto»
+estudio/galeria/        ← capas de esas fotos para recomponerlas con el diseño del cliente
 herramientas/generador-mockups/  ← generador de fotos de producto en Blender (uso interno, no se publica en la web)
 ```
 
@@ -37,3 +38,9 @@ Formato del archivo: ver `conexion-precios-web.md` en el proyecto CHAKA.
 ## Ver en local
 Abre una terminal en esta carpeta y ejecuta `python -m http.server`, luego visita
 http://localhost:8000. (Abrir index.html con doble clic no carga precios.json.)
+
+### Galería que se actualiza con el diseño
+Cuando el cliente sube su diseño, las fotos de «Así se ven en foto» se recomponen con él en su navegador
+(no se sube nada). Cada foto tiene 4 capas en `estudio/galeria/`: producto sin impresión (`_p`), área en blanco (`_b`),
+área en negro (`_n`) y mapa de coordenadas (`_uv`). Se generan con `herramientas/generador-mockups/pases_galeria.py`.
+Si cambias una foto de `estudio/fotos/`, vuelve a generar sus capas.

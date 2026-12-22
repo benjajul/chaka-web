@@ -297,6 +297,16 @@ textarea{min-height:96px;resize:vertical}
 .galeria figure{margin:0;background:var(--papel);border:1px solid var(--linea);border-radius:16px;overflow:hidden}
 .galeria img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
 .galeria figcaption{padding:10px 14px;font:600 .9rem var(--titulos)}
+.galeria figure{position:relative;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.galeria figure:hover{transform:translateY(-3px);box-shadow:0 10px 24px #1d3c3418}
+.galeria figure:focus-visible{outline:2px solid var(--terracota);outline-offset:3px}
+.galeria canvas{display:block;width:100%;height:auto;aspect-ratio:1}
+.gal-tag{position:absolute;top:10px;left:10px;background:var(--verde);color:var(--arena);font:600 .72rem var(--titulos);padding:4px 10px;border-radius:99px;display:none}
+.galeria figure.tuyo .gal-tag{display:block}
+.galeria figure.cargando{opacity:.6}
+.galeria [hidden]{display:none!important}
+.gal-estado{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--papel);border:1px solid var(--linea);border-radius:12px;padding:8px 14px;font-size:.88rem;width:fit-content}
+.gal-estado[hidden]{display:none}
 @media (max-width:560px){.galeria{grid-template-columns:1fr 1fr;gap:10px}.galeria figcaption{font-size:.8rem;padding:8px 10px}}
 @media (max-width:900px){.es{grid-template-columns:1fr}.es-stage{position:relative;top:0;min-height:58vh}.es-prods{max-height:none}.es-bot{justify-content:center}}
 
@@ -585,26 +595,27 @@ footer p{font-size:.88rem;color:#C4C0B1}
     <div class="wrap stack" style="gap:24px">
       <div class="stack">
         <p class="eyebrow">Fotografía de producto</p>
-        <h2>Así se ven en foto</h2>
-        <p class="lead">Renders fotorrealistas de todo el catálogo, hechos en 3D con luz de estudio. Con tu diseño los preparamos igual para que veas el resultado antes de producir.</p>
+        <h2 id="galTitulo">Así se ven en foto</h2>
+        <p class="lead">Fotos fotorrealistas de todo el catálogo, hechas en 3D con luz de estudio. Cuando subes tu diseño en el estudio, las fotos se actualizan con él. Toca una foto para abrir ese producto.</p>
+        <p class="gal-estado" id="galEstado" hidden><span>Mostrando tu diseño en todas las fotos.</span> <button type="button" class="es-link" id="galVer">Ver fotos de ejemplo</button></p>
       </div>
       <div class="galeria">
-        <figure><img src="estudio/fotos/taza.jpg" alt="Taza 11 oz con diseño de muestra CHAKA" loading="lazy" width="800" height="800"><figcaption>Taza 11 oz</figcaption></figure>
-        <figure><img src="estudio/fotos/tazon.jpg" alt="Tazón 15 oz con diseño de muestra CHAKA" loading="lazy" width="800" height="800"><figcaption>Tazón 15 oz</figcaption></figure>
-        <figure><img src="estudio/fotos/taza_magica_frio.jpg" alt="Taza mágica en frío con diseño de muestra CHAKA" loading="lazy" width="800" height="800"><figcaption>Taza mágica en frío</figcaption></figure>
-        <figure><img src="estudio/fotos/taza_magica_caliente.jpg" alt="Taza mágica con líquido caliente con diseño de muestra CHAKA" loading="lazy" width="800" height="800"><figcaption>Taza mágica con líquido caliente</figcaption></figure>
-        <figure><img src="estudio/fotos/schopero.jpg" alt="Schopero empavonado con diseño de muestra CHAKA" loading="lazy" width="800" height="800"><figcaption>Schopero empavonado</figcaption></figure>
-        <figure><img src="estudio/fotos/lienzo.jpg" alt="Lienzo bastidor con diseño de muestra CHAKA" loading="lazy" width="800" height="800"><figcaption>Lienzo bastidor</figcaption></figure>
-        <figure><img src="estudio/fotos/chapita.jpg" alt="Chapita 58 mm con diseño de muestra CHAKA" loading="lazy" width="800" height="800"><figcaption>Chapita 58 mm</figcaption></figure>
-        <figure><img src="estudio/fotos/llavero_destapador.jpg" alt="Chapita llavero destapador con diseño de muestra CHAKA" loading="lazy" width="800" height="800"><figcaption>Chapita llavero destapador</figcaption></figure>
-        <figure><img src="estudio/fotos/llavero_espejo.jpg" alt="Chapita llavero espejo con diseño de muestra CHAKA" loading="lazy" width="800" height="800"><figcaption>Chapita llavero espejo</figcaption></figure>
-        <figure><img src="estudio/fotos/mousepad.jpg" alt="Mousepad con diseño de muestra CHAKA" loading="lazy" width="800" height="800"><figcaption>Mousepad</figcaption></figure>
-        <figure><img src="estudio/fotos/funda.jpg" alt="Funda notebook con diseño de muestra CHAKA" loading="lazy" width="800" height="800"><figcaption>Funda notebook</figcaption></figure>
-        <figure><img src="estudio/fotos/polera.jpg" alt="Polera con diseño de muestra CHAKA" loading="lazy" width="800" height="800"><figcaption>Polera</figcaption></figure>
-        <figure><img src="estudio/fotos/poleron.jpg" alt="Polerón canguro con diseño de muestra CHAKA" loading="lazy" width="800" height="800"><figcaption>Polerón canguro</figcaption></figure>
-        <figure><img src="estudio/fotos/frasco.jpg" alt="Frasco Tierra de Composta con diseño de muestra CHAKA" loading="lazy" width="800" height="800"><figcaption>Frasco Tierra de Composta</figcaption></figure>
+        <figure data-k="taza" tabindex="0" role="button" aria-label="Abrir en el estudio"><img src="estudio/fotos/taza.jpg" alt="Taza 11 oz con diseño de muestra CHAKA" loading="lazy" width="800" height="800"><canvas hidden></canvas><span class="gal-tag">Tu diseño</span><figcaption>Taza 11 oz</figcaption></figure>
+        <figure data-k="tazon" tabindex="0" role="button" aria-label="Abrir en el estudio"><img src="estudio/fotos/tazon.jpg" alt="Tazón 15 oz con diseño de muestra CHAKA" loading="lazy" width="800" height="800"><canvas hidden></canvas><span class="gal-tag">Tu diseño</span><figcaption>Tazón 15 oz</figcaption></figure>
+        <figure data-k="taza_magica_frio" tabindex="0" role="button" aria-label="Abrir en el estudio"><img src="estudio/fotos/taza_magica_frio.jpg" alt="Taza mágica en frío con diseño de muestra CHAKA" loading="lazy" width="800" height="800"><canvas hidden></canvas><span class="gal-tag">Tu diseño</span><figcaption>Taza mágica en frío</figcaption></figure>
+        <figure data-k="taza_magica_caliente" tabindex="0" role="button" aria-label="Abrir en el estudio"><img src="estudio/fotos/taza_magica_caliente.jpg" alt="Taza mágica con líquido caliente con diseño de muestra CHAKA" loading="lazy" width="800" height="800"><canvas hidden></canvas><span class="gal-tag">Tu diseño</span><figcaption>Taza mágica con líquido caliente</figcaption></figure>
+        <figure data-k="schopero" tabindex="0" role="button" aria-label="Abrir en el estudio"><img src="estudio/fotos/schopero.jpg" alt="Schopero empavonado con diseño de muestra CHAKA" loading="lazy" width="800" height="800"><canvas hidden></canvas><span class="gal-tag">Tu diseño</span><figcaption>Schopero empavonado</figcaption></figure>
+        <figure data-k="lienzo" tabindex="0" role="button" aria-label="Abrir en el estudio"><img src="estudio/fotos/lienzo.jpg" alt="Lienzo bastidor con diseño de muestra CHAKA" loading="lazy" width="800" height="800"><canvas hidden></canvas><span class="gal-tag">Tu diseño</span><figcaption>Lienzo bastidor</figcaption></figure>
+        <figure data-k="chapita" tabindex="0" role="button" aria-label="Abrir en el estudio"><img src="estudio/fotos/chapita.jpg" alt="Chapita 58 mm con diseño de muestra CHAKA" loading="lazy" width="800" height="800"><canvas hidden></canvas><span class="gal-tag">Tu diseño</span><figcaption>Chapita 58 mm</figcaption></figure>
+        <figure data-k="llavero_destapador" tabindex="0" role="button" aria-label="Abrir en el estudio"><img src="estudio/fotos/llavero_destapador.jpg" alt="Chapita llavero destapador con diseño de muestra CHAKA" loading="lazy" width="800" height="800"><canvas hidden></canvas><span class="gal-tag">Tu diseño</span><figcaption>Chapita llavero destapador</figcaption></figure>
+        <figure data-k="llavero_espejo" tabindex="0" role="button" aria-label="Abrir en el estudio"><img src="estudio/fotos/llavero_espejo.jpg" alt="Chapita llavero espejo con diseño de muestra CHAKA" loading="lazy" width="800" height="800"><canvas hidden></canvas><span class="gal-tag">Tu diseño</span><figcaption>Chapita llavero espejo</figcaption></figure>
+        <figure data-k="mousepad" tabindex="0" role="button" aria-label="Abrir en el estudio"><img src="estudio/fotos/mousepad.jpg" alt="Mousepad con diseño de muestra CHAKA" loading="lazy" width="800" height="800"><canvas hidden></canvas><span class="gal-tag">Tu diseño</span><figcaption>Mousepad</figcaption></figure>
+        <figure data-k="funda" tabindex="0" role="button" aria-label="Abrir en el estudio"><img src="estudio/fotos/funda.jpg" alt="Funda notebook con diseño de muestra CHAKA" loading="lazy" width="800" height="800"><canvas hidden></canvas><span class="gal-tag">Tu diseño</span><figcaption>Funda notebook</figcaption></figure>
+        <figure data-k="polera" tabindex="0" role="button" aria-label="Abrir en el estudio"><img src="estudio/fotos/polera.jpg" alt="Polera con diseño de muestra CHAKA" loading="lazy" width="800" height="800"><canvas hidden></canvas><span class="gal-tag">Tu diseño</span><figcaption>Polera</figcaption></figure>
+        <figure data-k="poleron" tabindex="0" role="button" aria-label="Abrir en el estudio"><img src="estudio/fotos/poleron.jpg" alt="Polerón canguro con diseño de muestra CHAKA" loading="lazy" width="800" height="800"><canvas hidden></canvas><span class="gal-tag">Tu diseño</span><figcaption>Polerón canguro</figcaption></figure>
+        <figure data-k="frasco" tabindex="0" role="button" aria-label="Abrir en el estudio"><img src="estudio/fotos/frasco.jpg" alt="Frasco Tierra de Composta con diseño de muestra CHAKA" loading="lazy" width="800" height="800"><canvas hidden></canvas><span class="gal-tag">Tu diseño</span><figcaption>Frasco Tierra de Composta</figcaption></figure>
       </div>
-      <p class="nota">Imágenes generadas por computador con un diseño de muestra CHAKA. Los colores reales pueden variar levemente según el material y la técnica de impresión.</p>
+      <p class="nota">Imágenes generadas por computador. Tu diseño se combina con las fotos aquí mismo, en tu navegador: no se sube a ningún servidor. Los colores reales pueden variar levemente según el material y la técnica de impresión.</p>
     </div>
   </section>
 </div>

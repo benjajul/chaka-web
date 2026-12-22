@@ -124,3 +124,12 @@ npx @gltf-transform/cli draco modelos/taza.glb ../../estudio/modelos/taza.glb   
 ```
 
 Los materiales salen con nombres de rol (`impresion`, `base_*`, `metal`, `vidrio`…) que la web reemplaza por los suyos.
+
+## 8. Capas para la galería personalizable de la web
+
+`pases_galeria.py` renderiza cada foto de la galería 4 veces (producto sin impresión, área blanca, área negra y mapa UV)
+para que la web pueda recomponerlas con el diseño del cliente:
+
+```bash
+python pases_galeria.py --salida ../../estudio/galeria --resolucion 640 --muestras 32
+```
