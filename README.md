@@ -7,6 +7,7 @@ index.html              ← la página completa (8 secciones por #ancla)
 precios.json            ← precios exportados desde el programa CHAKA
 logos/                  ← logos oficiales del brandbook
 estudio/estudio.js      ← estudio 3D de la pestaña «Visualiza tu diseño» (#estudio)
+estudio/modelos/         ← modelos 3D (GLB comprimido) de los productos, los mismos de los renders
 estudio/fotos/          ← renders fotorrealistas de la galería «Así se ven en foto»
 herramientas/generador-mockups/  ← generador de fotos de producto en Blender (uso interno, no se publica en la web)
 ```
@@ -18,7 +19,11 @@ Puede ajustar el encuadre, revisar la resolución de impresión, descargar la im
 y **agregar el producto a su pedido**, que llega al mensaje de WhatsApp de «Personaliza».
 
 - three.js se carga desde jsDelivr **solo al abrir la pestaña**, así el resto del sitio no se hace más pesado.
+- Flujo guiado en 4 pasos: Producto → Diseño → Ajustes → Confirmar (cantidad, observaciones e imagen de referencia).
+  El estado se guarda en la sesión del navegador mientras la pestaña esté abierta.
 - Para cambiar productos, medidas o colores: objeto `P` al inicio de `estudio/estudio.js`.
+- Los modelos se generan con `herramientas/generador-mockups/exportar_modelos_web.py` (Blender) y se comprimen con
+  `npx @gltf-transform/cli draco entrada.glb salida.glb`. Lienzo y mousepad se construyen en código.
 - Para renovar las fotos de la galería: genera nuevos renders con el generador y reemplaza los JPG de
   `estudio/fotos/` (800 × 800 px, mismos nombres).
 

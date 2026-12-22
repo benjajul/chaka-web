@@ -214,39 +214,59 @@ textarea{min-height:96px;resize:vertical}
 
 
 /* visualiza tu diseño (estudio 3D, se carga al abrir la pestaña) */
-.es{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:20px;align-items:start}
-.es-stage{position:relative;min-height:min(72vh,640px);border-radius:22px;overflow:hidden;background:#E6E3DA;border:1px solid var(--linea);position:sticky;top:80px}
+.es{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:20px;align-items:start}
+.es-stage{--g1:#F3F0E8;--g2:#DDD8CB;--g3:#CBC4B4;position:sticky;top:80px;min-height:min(74vh,660px);border-radius:24px;overflow:hidden;border:1px solid var(--linea);
+  background:radial-gradient(120% 95% at 50% 32%,var(--g1) 0%,var(--g2) 62%,var(--g3) 100%);transition:background .5s}
+.es-stage[data-fondo=blanco]{--g1:#FFFFFF;--g2:#F1EFEA;--g3:#E1DED6}
+.es-stage[data-fondo=verde]{--g1:#2F574D;--g2:#1D3C34;--g3:#112620}
+.es-stage[data-fondo=terracota]{--g1:#E4C3AA;--g2:#CB9C7D;--g3:#A97557}
 .es-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
 .es-stage canvas:active{cursor:grabbing}
 .es-load{position:absolute;inset:0;display:grid;place-items:center;font:600 1rem var(--titulos);color:var(--verde);text-align:center;padding:20px}
+.es-cargando{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#ffffffe8;border-radius:99px;padding:8px 16px;font:600 .85rem var(--titulos);color:var(--verde)}
 .es-hud{position:absolute;left:14px;right:14px;display:flex;gap:8px;flex-wrap:wrap;pointer-events:none}
 .es-hud>*{pointer-events:auto}
 .es-top{top:12px;justify-content:space-between;align-items:flex-start}
-.es-bot{bottom:12px;justify-content:center}
-.es-chip{background:#ffffffe8;border-radius:99px;padding:7px 14px;font:700 .86rem var(--titulos)}
-.es-views{display:flex;flex-wrap:wrap;background:#ffffffe8;border-radius:99px;padding:4px}
+.es-bot{bottom:12px;justify-content:space-between;align-items:center}
+.es-chip{background:#ffffffe8;border-radius:99px;padding:7px 14px;font:700 .86rem var(--titulos);box-shadow:0 2px 12px #1d3c3412}
+.es-views{display:flex;flex-wrap:wrap;background:#ffffffe8;border-radius:99px;padding:4px;box-shadow:0 2px 12px #1d3c3412}
 .es-views button{border:0;background:none;padding:8px 13px;border-radius:99px;cursor:pointer;font:500 .82rem var(--cuerpo);color:var(--texto);min-height:36px}
 .es-views button:hover{background:var(--aux)}
-.es-views button.on{background:var(--verde);color:var(--arena)}
-.es-drop{position:absolute;inset:12px;border:3px dashed var(--terracota);border-radius:16px;background:#c07d5822;display:none;place-items:center;font:800 1.3rem var(--titulos);color:var(--verde)}
+.es-views button.on,.es-views button[aria-pressed=true]{background:var(--verde);color:var(--arena)}
+.es-fondos{display:flex;gap:6px;background:#ffffffe8;border-radius:99px;padding:6px 8px;box-shadow:0 2px 12px #1d3c3412}
+.es-fondos button{width:26px;height:26px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--linea);cursor:pointer;padding:0}
+.es-fondos [data-fondo=arena]{background:#DDD8CB}.es-fondos [data-fondo=blanco]{background:#fff}.es-fondos [data-fondo=verde]{background:#1D3C34}.es-fondos [data-fondo=terracota]{background:#CB9C7D}
+.es-fondos [aria-checked=true]{box-shadow:0 0 0 2px var(--terracota)}
+.es-drop{position:absolute;inset:12px;border:3px dashed var(--terracota);border-radius:18px;background:#c07d5822;display:none;place-items:center;font:800 1.3rem var(--titulos);color:var(--verde)}
 .es-stage.drag .es-drop{display:grid}
-.es-panel{background:var(--blanco);border:1px solid var(--linea);border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:22px}
-.es-panel h3{font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;color:var(--suave);margin-bottom:10px}
+.es-panel{background:var(--blanco);border:1px solid var(--linea);border-radius:24px;padding:18px 20px 20px;display:flex;flex-direction:column;gap:18px}
+.es-panel h3{font-size:1.12rem;margin-bottom:12px}
 .es label{margin:0;font-weight:400}
-.es-up{display:flex!important;gap:12px;align-items:center;border:1.5px dashed var(--linea);border-radius:14px;padding:12px;cursor:pointer;background:var(--papel)}
+.es-pasos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;border-bottom:1px solid var(--linea);padding-bottom:12px}
+.es-pasos button{width:100%;border:0;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;font:500 .74rem var(--cuerpo);color:var(--suave);padding:4px 0;min-height:44px}
+.es-pasos b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--linea);font:700 .82rem var(--titulos);color:var(--suave);background:#fff}
+.es-pasos button.hecho b{background:var(--arena);border-color:var(--arena);color:var(--verde)}
+.es-pasos button[aria-current=step]{color:var(--verde);font-weight:600}
+.es-pasos button[aria-current=step] b{background:var(--verde);border-color:var(--verde);color:var(--arena)}
+.es-prods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-height:min(56vh,520px);overflow:auto;padding:2px}
+.es-prods label{position:relative;display:grid;grid-template-columns:34px minmax(0,1fr);align-items:center;gap:10px;padding:10px;border:1.5px solid var(--linea);border-radius:14px;cursor:pointer;background:#fff;line-height:1.2}
+.es-prods label:hover{border-color:var(--arena);background:var(--papel)}
+.es-prods input{position:absolute;opacity:0;width:1px;height:1px}
+.es-prods label:has(input:checked){border-color:var(--verde);background:var(--verde);color:var(--arena)}
+.es-prods label:has(input:checked) small{color:#d6d2c4cc}
+.es-prods label:has(input:focus-visible){outline:2px solid var(--terracota);outline-offset:2px}
+.es-prods svg{width:30px;height:30px}
+.es-prods b{display:block;font:700 .84rem var(--titulos)}
+.es-prods small{display:block;font-size:.72rem;color:var(--suave);margin-top:2px}
+.es-up{display:flex!important;gap:12px;align-items:center;border:1.5px dashed var(--linea);border-radius:14px;padding:14px;cursor:pointer;background:var(--papel)}
 .es-up:hover{border-color:var(--terracota)}
-.es-up img{width:56px;height:56px;object-fit:cover;border-radius:8px;background:var(--aux);flex:none}
+.es-up img{width:64px;height:64px;object-fit:cover;border-radius:10px;background:var(--aux);flex:none}
 .es-up b{display:block;font:700 .95rem var(--titulos);word-break:break-word}
 .es-up small{color:var(--suave);font-size:.8rem}
 .es input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
-.es-prods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.es-prods label{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:9px 4px;border:1.5px solid var(--linea);border-radius:12px;cursor:pointer;font-size:.72rem;text-align:center;line-height:1.2;background:#fff}
-.es-prods label:hover{border-color:var(--arena)}
-.es-prods input{position:absolute;opacity:0;width:1px;height:1px}
-.es-prods label:has(input:checked){border-color:var(--verde);background:var(--verde);color:var(--arena)}
-.es-prods label:has(input:focus-visible){outline:2px solid var(--terracota);outline-offset:2px}
-.es-prods svg{width:26px;height:26px}
-.es-row{display:grid;grid-template-columns:96px minmax(0,1fr);align-items:center;gap:8px 10px;margin-bottom:10px}
+.es-reco{margin:12px 0 4px;padding-left:18px;font-size:.84rem;color:var(--suave);display:grid;gap:4px}
+.es-link{border:0;background:none;color:var(--verde);text-decoration:underline;text-underline-offset:3px;cursor:pointer;font:500 .84rem var(--cuerpo);padding:6px 0;min-height:32px}
+.es-row{display:grid;grid-template-columns:100px minmax(0,1fr);align-items:center;gap:8px 10px;margin-bottom:10px}
 .es-row>span{font-size:.82rem;color:var(--suave)}
 .es select{width:100%;min-height:40px;border:1px solid var(--linea);border-radius:10px;padding:6px 10px;background:#fff;font:400 .92rem var(--cuerpo);color:var(--texto)}
 .es input[type=range]{width:100%;padding:0;border:0;background:none;accent-color:var(--verde);min-height:32px}
@@ -254,21 +274,31 @@ textarea{min-height:96px;resize:vertical}
 .es-seg label{flex:1;text-align:center;padding:8px 4px;font-size:.8rem;cursor:pointer;position:relative}
 .es-seg input{position:absolute;opacity:0;width:1px;height:1px}
 .es-seg label:has(input:checked){background:var(--verde);color:var(--arena)}
-.es-ficha{background:var(--papel);border-radius:14px;padding:14px;font-size:.84rem}
-.es-ficha dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:0}
-.es-ficha dt{color:var(--suave)}.es-ficha dd{margin:0;font-weight:500;text-align:right}
+.es-ficha{background:var(--papel);border-radius:14px;padding:12px 14px;font-size:.84rem;margin-top:12px}
+.es-ficha dl,.es-resumen dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:0}
+.es-ficha dt,.es-resumen dt{color:var(--suave)}.es-ficha dd,.es-resumen dd{margin:0;font-weight:500;text-align:right;word-break:break-word}
 .es-badge{display:inline-block;border-radius:99px;padding:2px 10px;font-size:.76rem;font-weight:600}
 .es-badge.ok{background:#1d3c341a;color:var(--verde)}.es-badge.mid{background:#c07d5830;color:#8a4f2f}.es-badge.low{background:#b3412f22;color:#9a2f20}
-.es-acc{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.es-acc .btn{justify-content:center;padding:11px 12px}
+.es-resumen{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;align-items:center;background:var(--papel);border-radius:14px;padding:12px;font-size:.84rem;margin-bottom:14px}
+.es-resumen img{width:110px;height:110px;object-fit:cover;border-radius:10px;background:var(--aux)}
+.es-cant{display:flex;align-items:center;gap:6px}
+.es-cant button{width:40px;height:40px;border-radius:10px;border:1px solid var(--linea);background:#fff;font-size:1.2rem;cursor:pointer;color:var(--verde)}
+.es-cant input{width:70px;text-align:center;padding:8px;margin:0}
+.es-lbl{display:block;font-size:.82rem!important;color:var(--suave);margin:4px 0 6px!important}
+.es textarea{margin-bottom:10px}
+.es-acc{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.es-acc .btn,.es-nav .btn{justify-content:center;padding:11px 14px}
 .es-acc .wide{grid-column:1/-1}
+.es-nav{display:flex;gap:8px;justify-content:space-between;border-top:1px solid var(--linea);padding-top:14px}
+.es-nav #esSig{margin-left:auto}
+.es-panel .status:empty{display:none}
 .band.compacta{padding-block:clamp(30px,4.5vw,52px)}
 .galeria{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
 .galeria figure{margin:0;background:var(--papel);border:1px solid var(--linea);border-radius:16px;overflow:hidden}
 .galeria img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
 .galeria figcaption{padding:10px 14px;font:600 .9rem var(--titulos)}
 @media (max-width:560px){.galeria{grid-template-columns:1fr 1fr;gap:10px}.galeria figcaption{font-size:.8rem;padding:8px 10px}}
-@media (max-width:900px){.es{grid-template-columns:1fr}.es-stage{position:relative;top:0;min-height:62vh}}
+@media (max-width:900px){.es{grid-template-columns:1fr}.es-stage{position:relative;top:0;min-height:58vh}.es-prods{max-height:none}.es-bot{justify-content:center}}
 
 footer{background:var(--verde);color:var(--arena);padding-block:44px}
 footer .wrap{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap;align-items:center}
@@ -463,50 +493,91 @@ footer p{font-size:.88rem;color:#C4C0B1}
       <p class="lead">Elige entre 13 productos, ajusta tu diseño y gíralo para verlo por todos lados. Cuando te guste, agrégalo a tu pedido y lo afinamos contigo.</p>
     </div>
   </section>
-  <section class="band">
+  <section class="band es-band">
     <div class="wrap es">
-      <div class="es-stage" id="esStage">
+      <div class="es-stage" id="esStage" data-fondo="arena">
         <canvas id="esView" aria-label="Vista 3D del producto. Arrastra para girar y usa la rueda o dos dedos para acercar."></canvas>
-        <div class="es-load" id="esLoad">Cargando el estudio 3D…</div>
-        <div class="es-hud es-top"><span class="es-chip" id="esTitle">Taza 11 oz</span><div class="es-views" id="esViews" role="group" aria-label="Vistas"></div></div>
-        <div class="es-hud es-bot"><div class="es-views"><button type="button" id="esSpin" aria-pressed="false">Girar</button><button type="button" id="esShot2" onclick="document.getElementById('esShot').click()">Descargar imagen</button></div></div>
+        <div class="es-load" id="esLoad"><span>Preparando el estudio 3D…</span></div>
+        <div class="es-hud es-top">
+          <span class="es-chip" id="esTitle">Taza 11 oz</span>
+          <div class="es-views" id="esViews" role="group" aria-label="Vistas de cámara"></div>
+        </div>
+        <div class="es-hud es-bot">
+          <div class="es-views" role="group" aria-label="Herramientas de la vista">
+            <button type="button" id="esSpin" aria-pressed="false">Girar</button>
+            <button type="button" id="esZona" aria-pressed="false">Zona imprimible</button>
+          </div>
+          <div class="es-fondos" role="radiogroup" aria-label="Fondo de la escena">
+            <button type="button" role="radio" data-fondo="arena" aria-checked="true" title="Estudio arena"></button>
+            <button type="button" role="radio" data-fondo="blanco" aria-checked="false" title="Estudio blanco"></button>
+            <button type="button" role="radio" data-fondo="verde" aria-checked="false" title="Bosque verde"></button>
+            <button type="button" role="radio" data-fondo="terracota" aria-checked="false" title="Atardecer terracota"></button>
+          </div>
+        </div>
+        <div class="es-cargando" id="esCargando" hidden>Cargando modelo…</div>
         <div class="es-drop">Suelta tu imagen aquí</div>
       </div>
+
       <div class="es-panel">
-        <div>
-          <h3>1 · Tu diseño</h3>
-          <label class="es-up" for="esFile"><img id="esThumb" alt=""><span><b id="esFname">Diseño de ejemplo</b><small id="esFdims">Haz clic o arrastra una imagen (PNG, JPG o SVG)</small></span></label>
-          <input type="file" id="esFile" accept="image/*">
-          <button type="button" class="btn borde" id="esDemo" style="margin-top:8px;padding:6px 14px;font-size:.78rem">Volver al ejemplo</button>
+        <ol class="es-pasos" id="esPasos">
+          <li><button type="button" data-paso="1" aria-current="step"><b>1</b>Producto</button></li>
+          <li><button type="button" data-paso="2"><b>2</b>Diseño</button></li>
+          <li><button type="button" data-paso="3"><b>3</b>Ajustes</button></li>
+          <li><button type="button" data-paso="4"><b>4</b>Confirmar</button></li>
+        </ol>
+
+        <div class="es-paso" data-paso="1">
+          <h3>¿Qué quieres personalizar?</h3>
+          <div class="es-prods" id="esProds" role="radiogroup" aria-label="Producto"></div>
         </div>
-        <div><h3>2 · Producto</h3><div class="es-prods" id="esProds"></div></div>
-        <div>
-          <h3>3 · Ajuste del diseño</h3>
+
+        <div class="es-paso" data-paso="2" hidden>
+          <h3>Sube tu diseño</h3>
+          <label class="es-up" for="esFile"><img id="esThumb" alt=""><span><b id="esFname">Diseño de ejemplo</b><small id="esFdims">Haz clic o arrastra una imagen</small></span></label>
+          <input type="file" id="esFile" accept="image/png,image/jpeg,image/svg+xml,image/webp">
+          <ul class="es-reco" id="esReco"></ul>
+          <button type="button" class="es-link" id="esDemo">Usar el diseño de ejemplo</button>
+          <div class="es-ficha" aria-live="polite"><dl id="esSpec"></dl></div>
+        </div>
+
+        <div class="es-paso" data-paso="3" hidden>
+          <h3>Ajusta el diseño</h3>
           <div class="es-row" id="esSizeRow" hidden><span>Formato (cm)</span><select id="esSize"></select></div>
           <div class="es-row" id="esOrientRow" hidden><span>Orientación</span><div class="es-seg"><label><input type="radio" name="esOrient" value="v" checked>Vertical</label><label><input type="radio" name="esOrient" value="h">Horizontal</label></div></div>
+          <div class="es-row" id="esVarRow"><span id="esVarLabel">Color</span><select id="esVariant"></select></div>
+          <div class="es-row" id="esCalorRow" hidden><span>Temperatura</span><input type="range" id="esCalor" min="0" max="100" value="100" aria-label="Temperatura del líquido"></div>
           <div class="es-row"><span>Encaje</span><div class="es-seg"><label><input type="radio" name="esFit" value="cover" checked>Cubrir</label><label><input type="radio" name="esFit" value="contain">Contener</label><label><input type="radio" name="esFit" value="stretch">Estirar</label></div></div>
           <div class="es-row"><span>Escala</span><input type="range" id="esScale" min="20" max="250" value="100" aria-label="Escala"></div>
           <div class="es-row"><span>Mover ↔</span><input type="range" id="esOx" min="-50" max="50" value="0" aria-label="Mover horizontal"></div>
           <div class="es-row"><span>Mover ↕</span><input type="range" id="esOy" min="-50" max="50" value="0" aria-label="Mover vertical"></div>
           <div class="es-row"><span>Rotar</span><select id="esRot"><option value="0">0°</option><option value="90">90°</option><option value="180">180°</option><option value="270">270°</option></select></div>
           <div class="es-row"><span>Fondo del área</span><select id="esBg"><option value="none">Sin fondo (color del producto)</option><option value="#ffffff">Blanco</option><option value="#D6D2C4">Arena</option><option value="#1D3C34">Verde CHAKA</option><option value="#C07D58">Terracota</option></select></div>
-        </div>
-        <div>
-          <h3>4 · Producto y escena</h3>
-          <div class="es-row" id="esVarRow"><span id="esVarLabel">Color</span><select id="esVariant"></select></div>
-          <div class="es-row" id="esCalorRow" hidden><span>Temperatura</span><input type="range" id="esCalor" min="0" max="100" value="100" aria-label="Temperatura del líquido"></div>
           <div class="es-row" id="esEdgeRow" hidden><span>Bordes</span><select id="esEdge"><option value="mirror">Espejo de la imagen</option><option value="#F4F2EC">Blanco</option><option value="#1D3C34">Verde CHAKA</option><option value="#D6D2C4">Arena</option></select></div>
-          <div class="es-row"><span>Fondo</span><select id="esScene"><option value="#E6E3DA">Estudio arena</option><option value="#F4F3EF">Estudio blanco</option><option value="#1D3C34">Bosque (verde)</option><option value="#C9A58C">Atardecer (terracota)</option></select></div>
+          <button type="button" class="es-link" id="esReset">Centrar y restablecer</button>
         </div>
-        <div class="es-ficha" aria-live="polite"><h3 style="margin-bottom:8px">Ficha de impresión</h3><dl id="esSpec"></dl><p class="nota" id="esNote" style="margin-top:10px"></p></div>
-        <div>
+
+        <div class="es-paso" data-paso="4" hidden>
+          <h3>Revisa y agrega a tu pedido</h3>
+          <div class="es-resumen">
+            <img id="esRef" alt="Imagen de referencia del producto con tu diseño">
+            <dl id="esResumen"></dl>
+          </div>
+          <div class="es-row"><span>Cantidad</span><div class="es-cant"><button type="button" id="esMenos" aria-label="Menos">−</button><input type="number" id="esCant" min="1" max="999" value="1" inputmode="numeric" aria-label="Cantidad"><button type="button" id="esMas" aria-label="Más">+</button></div></div>
+          <label for="esObs" class="es-lbl">Observaciones (opcional)</label>
+          <textarea id="esObs" rows="2" placeholder="Ej.: nombre a incluir, fecha que lo necesitas, colores"></textarea>
+          <p class="nota">La vista 3D es una referencia: los colores y la textura finales dependen del material y la técnica de impresión. Te enviamos una prueba antes de producir.</p>
           <div class="es-acc">
             <button type="button" class="btn verde wide" id="esAdd">Agregar a mi pedido</button>
-            <button type="button" class="btn borde" id="esShot">Descargar imagen</button>
+            <button type="button" class="btn borde" id="esShot">Imagen de referencia</button>
             <button type="button" class="btn borde" id="esTpl">Plantilla</button>
           </div>
-          <p class="status" id="esStatus" role="status" style="margin-top:8px"></p>
         </div>
+
+        <div class="es-nav">
+          <button type="button" class="btn borde" id="esAtras" hidden>← Atrás</button>
+          <button type="button" class="btn verde" id="esSig">Siguiente: Diseño →</button>
+        </div>
+        <p class="status" id="esStatus" role="status"></p>
       </div>
     </div>
   </section>

@@ -113,3 +113,14 @@ Para renderizar solo los productos nuevos: `--productos tazon,taza_magica,schope
 - Usa **PNG con fondo transparente** en polera y taza: así se ve el color del producto y no un rectángulo.
 - Para pruebas rápidas usa `--calidad borrador`, y deja `alta` o `final` para lo que vas a publicar.
 - Con `--hdri` y un HDRI de interior (por ejemplo, de polyhaven.com) los reflejos se ven aún más reales.
+
+## 7. Modelos 3D para la web
+
+`exportar_modelos_web.py` exporta los mismos modelos (incluida la simulación de tela) como GLB para el estudio de la página:
+
+```bash
+python exportar_modelos_web.py --salida modelos
+npx @gltf-transform/cli draco modelos/taza.glb ../../estudio/modelos/taza.glb   # compresión (≈10× más liviano)
+```
+
+Los materiales salen con nombres de rol (`impresion`, `base_*`, `metal`, `vidrio`…) que la web reemplaza por los suyos.
