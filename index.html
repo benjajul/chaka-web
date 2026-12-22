@@ -838,6 +838,7 @@ function lineaPedido(n){const p=precios[n];if(!p)return'• '+n;
   const v=p.promo&&p.promo.precio?p.promo.precio:p.precio;
   return `• ${n}${p.sku?' ('+p.sku+')':''}${v?' · '+clp(v)+' c/u':''}`;}
 function toggle(n){cart.has(n)?cart.delete(n):cart.add(n);render();update();}
+window.CHAKA_V='2026-12-22c';
 window.chakaPedido={agregar(n){if(!cart.has(n))toggle(n);}};
 grid.addEventListener('click',e=>{const b=e.target.closest('.add');if(b)toggle(b.dataset.n);});
 document.querySelectorAll('.add-direct').forEach(b=>b.addEventListener('click',()=>toggle(b.dataset.n)));
@@ -866,7 +867,8 @@ function route(){
   links.forEach(a=>a.getAttribute('href')==='#'+actual?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   nav.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');
   window.scrollTo(0,0);bar();
-  if(actual==='estudio'&&!window.__estudioCargado){window.__estudioCargado=true;const s=document.createElement('script');s.src='estudio/estudio.js';document.body.appendChild(s);}
+  /* CHAKA_V: súbelo cada vez que cambies estudio/ para que los navegadores no usen archivos viejos en caché */
+  if(actual==='estudio'&&!window.__estudioCargado){window.__estudioCargado=true;const s=document.createElement('script');s.src='estudio/estudio.js?v='+window.CHAKA_V;document.body.appendChild(s);}
 }
 menuBtn.addEventListener('click',()=>{const o=nav.classList.toggle('open');menuBtn.setAttribute('aria-expanded',o);});
 addEventListener('hashchange',route);

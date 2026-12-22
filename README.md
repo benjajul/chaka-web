@@ -44,3 +44,7 @@ Cuando el cliente sube su diseño, las fotos de «Así se ven en foto» se recom
 (no se sube nada). Cada foto tiene 4 capas en `estudio/galeria/`: producto sin impresión (`_p`), área en blanco (`_b`),
 área en negro (`_n`) y mapa de coordenadas (`_uv`). Se generan con `herramientas/generador-mockups/pases_galeria.py`.
 Si cambias una foto de `estudio/fotos/`, vuelve a generar sus capas.
+
+### Al actualizar el estudio
+Cada vez que cambies algo dentro de `estudio/`, sube el número de `window.CHAKA_V` en `index.html`
+(por ejemplo `2026-12-22c` → `2026-12-23a`). Así los navegadores descargan los archivos nuevos en vez de usar los guardados.

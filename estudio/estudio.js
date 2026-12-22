@@ -17,6 +17,7 @@ LIBS.reduce((p, f) => p.then(() => cargar(CDN + f)), Promise.resolve())
 
 function iniciar() {
 const $ = id => document.getElementById(id);
+const VER = window.CHAKA_V ? '?v=' + encodeURIComponent(window.CHAKA_V) : '';   // evita archivos viejos en caché
 const T = THREE, TAU = Math.PI * 2;
 if (T.ColorManagement) T.ColorManagement.legacyMode = false;   // los colores del brandbook se leen como sRGB
 const C = { verde: '#1D3C34', arena: '#D6D2C4', terracota: '#C07D58', blanco: '#F4F3EF', negro: '#1F2120' };
@@ -258,7 +259,7 @@ function materialGLB(nombre, k, v, vc) {
 const draco = new T.DRACOLoader(); draco.setDecoderPath(CDN + 'examples/js/libs/draco/');
 const gltf = new T.GLTFLoader(); gltf.setDRACOLoader(draco);
 const cacheGLB = {};
-const cargarGLB = n => cacheGLB[n] || (cacheGLB[n] = new Promise((ok, mal) => gltf.load(`estudio/modelos/${n}.glb`, g => ok(g.scene), undefined, mal)));
+const cargarGLB = n => cacheGLB[n] || (cacheGLB[n] = new Promise((ok, mal) => gltf.load(`estudio/modelos/${n}.glb${VER}`, g => ok(g.scene), undefined, mal)));
 async function desdeGLB(k, v) {
   const nombre = typeof P[k].glb === 'function' ? P[k].glb(v) : P[k].glb;
   const src = await cargarGLB(nombre); const g = new T.Group(); const m = src.clone(true); m.scale.setScalar(100); g.add(m);
@@ -511,7 +512,7 @@ let galSucia = false, galVisible = false, galVista = 'tuyo', tGal;
 const figs = [...document.querySelectorAll('.galeria figure[data-k]')];
 const leerImg = src => new Promise((ok, mal) => { const im = new Image(); im.onload = () => { const c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight; const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(im, 0, 0); ok(x.getImageData(0, 0, c.width, c.height)); }; im.onerror = mal; im.src = src; });
 function cargarCapas(k) {
-  return capas[k] || (capas[k] = Promise.all(['p', 'b', 'n'].map(c => leerImg(`estudio/galeria/${k}_${c}.jpg`)).concat(leerImg(`estudio/galeria/${k}_uv.png`)))
+  return capas[k] || (capas[k] = Promise.all(['p', 'b', 'n'].map(c => leerImg(`estudio/galeria/${k}_${c}.jpg${VER}`)).concat(leerImg(`estudio/galeria/${k}_uv.png${VER}`)))
     .then(([p, b, n, uv]) => ({ p, b, n, uv })).catch(() => { delete capas[k]; return null; }));
 }
 function disenoGaleria(k) {
