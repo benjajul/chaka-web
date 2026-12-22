@@ -61,7 +61,7 @@ nav a{text-decoration:none;font-size:.86rem;padding:7px 11px;border-radius:99px;
 nav a:hover{color:var(--arena)}
 nav a[aria-current="page"]{color:var(--arena);box-shadow:inset 0 -2px 0 var(--terracota);border-radius:0}
 #menuBtn{display:none;background:none;border:1.5px solid var(--arena);color:var(--arena);border-radius:99px;padding:7px 14px;font:600 .85rem var(--titulos);cursor:pointer}
-@media (max-width:900px){
+@media (max-width:1080px){
   #menuBtn{display:block}
   nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;background:var(--verde);padding:8px max(16px,env(safe-area-inset-right,0px)) 16px max(16px,env(safe-area-inset-left,0px));border-top:1px solid var(--verde-2)}
   nav.open{display:flex}
@@ -212,6 +212,64 @@ textarea{min-height:96px;resize:vertical}
 .ferias ul{margin:0;padding:0}
 @media (max-width:560px){.canales{grid-template-columns:1fr}}
 
+
+/* visualiza tu diseño (estudio 3D, se carga al abrir la pestaña) */
+.es{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:20px;align-items:start}
+.es-stage{position:relative;min-height:min(72vh,640px);border-radius:22px;overflow:hidden;background:#E6E3DA;border:1px solid var(--linea);position:sticky;top:80px}
+.es-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+.es-stage canvas:active{cursor:grabbing}
+.es-load{position:absolute;inset:0;display:grid;place-items:center;font:600 1rem var(--titulos);color:var(--verde);text-align:center;padding:20px}
+.es-hud{position:absolute;left:14px;right:14px;display:flex;gap:8px;flex-wrap:wrap;pointer-events:none}
+.es-hud>*{pointer-events:auto}
+.es-top{top:12px;justify-content:space-between;align-items:flex-start}
+.es-bot{bottom:12px;justify-content:center}
+.es-chip{background:#ffffffe8;border-radius:99px;padding:7px 14px;font:700 .86rem var(--titulos)}
+.es-views{display:flex;flex-wrap:wrap;background:#ffffffe8;border-radius:99px;padding:4px}
+.es-views button{border:0;background:none;padding:8px 13px;border-radius:99px;cursor:pointer;font:500 .82rem var(--cuerpo);color:var(--texto);min-height:36px}
+.es-views button:hover{background:var(--aux)}
+.es-views button.on{background:var(--verde);color:var(--arena)}
+.es-drop{position:absolute;inset:12px;border:3px dashed var(--terracota);border-radius:16px;background:#c07d5822;display:none;place-items:center;font:800 1.3rem var(--titulos);color:var(--verde)}
+.es-stage.drag .es-drop{display:grid}
+.es-panel{background:var(--blanco);border:1px solid var(--linea);border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:22px}
+.es-panel h3{font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;color:var(--suave);margin-bottom:10px}
+.es label{margin:0;font-weight:400}
+.es-up{display:flex!important;gap:12px;align-items:center;border:1.5px dashed var(--linea);border-radius:14px;padding:12px;cursor:pointer;background:var(--papel)}
+.es-up:hover{border-color:var(--terracota)}
+.es-up img{width:56px;height:56px;object-fit:cover;border-radius:8px;background:var(--aux);flex:none}
+.es-up b{display:block;font:700 .95rem var(--titulos);word-break:break-word}
+.es-up small{color:var(--suave);font-size:.8rem}
+.es input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
+.es-prods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.es-prods label{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:9px 4px;border:1.5px solid var(--linea);border-radius:12px;cursor:pointer;font-size:.72rem;text-align:center;line-height:1.2;background:#fff}
+.es-prods label:hover{border-color:var(--arena)}
+.es-prods input{position:absolute;opacity:0;width:1px;height:1px}
+.es-prods label:has(input:checked){border-color:var(--verde);background:var(--verde);color:var(--arena)}
+.es-prods label:has(input:focus-visible){outline:2px solid var(--terracota);outline-offset:2px}
+.es-prods svg{width:26px;height:26px}
+.es-row{display:grid;grid-template-columns:96px minmax(0,1fr);align-items:center;gap:8px 10px;margin-bottom:10px}
+.es-row>span{font-size:.82rem;color:var(--suave)}
+.es select{width:100%;min-height:40px;border:1px solid var(--linea);border-radius:10px;padding:6px 10px;background:#fff;font:400 .92rem var(--cuerpo);color:var(--texto)}
+.es input[type=range]{width:100%;padding:0;border:0;background:none;accent-color:var(--verde);min-height:32px}
+.es-seg{display:flex;border:1px solid var(--linea);border-radius:10px;overflow:hidden;background:#fff}
+.es-seg label{flex:1;text-align:center;padding:8px 4px;font-size:.8rem;cursor:pointer;position:relative}
+.es-seg input{position:absolute;opacity:0;width:1px;height:1px}
+.es-seg label:has(input:checked){background:var(--verde);color:var(--arena)}
+.es-ficha{background:var(--papel);border-radius:14px;padding:14px;font-size:.84rem}
+.es-ficha dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:0}
+.es-ficha dt{color:var(--suave)}.es-ficha dd{margin:0;font-weight:500;text-align:right}
+.es-badge{display:inline-block;border-radius:99px;padding:2px 10px;font-size:.76rem;font-weight:600}
+.es-badge.ok{background:#1d3c341a;color:var(--verde)}.es-badge.mid{background:#c07d5830;color:#8a4f2f}.es-badge.low{background:#b3412f22;color:#9a2f20}
+.es-acc{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.es-acc .btn{justify-content:center;padding:11px 12px}
+.es-acc .wide{grid-column:1/-1}
+.band.compacta{padding-block:clamp(30px,4.5vw,52px)}
+.galeria{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.galeria figure{margin:0;background:var(--papel);border:1px solid var(--linea);border-radius:16px;overflow:hidden}
+.galeria img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+.galeria figcaption{padding:10px 14px;font:600 .9rem var(--titulos)}
+@media (max-width:560px){.galeria{grid-template-columns:1fr 1fr;gap:10px}.galeria figcaption{font-size:.8rem;padding:8px 10px}}
+@media (max-width:900px){.es{grid-template-columns:1fr}.es-stage{position:relative;top:0;min-height:62vh}}
+
 footer{background:var(--verde);color:var(--arena);padding-block:44px}
 footer .wrap{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap;align-items:center}
 footer img{height:54px;width:auto}
@@ -234,6 +292,7 @@ footer p{font-size:.88rem;color:#C4C0B1}
       <a href="#nosotros">Quiénes somos</a>
       <a href="#naturales">Naturales</a>
       <a href="#regalos">Regalos gráficos</a>
+      <a href="#estudio">Visualiza tu diseño</a>
       <a href="#personaliza">Personaliza</a>
       <a href="#aprende">Aprende</a>
       <a href="#contacto">Contacto</a>
@@ -395,6 +454,90 @@ footer p{font-size:.88rem;color:#C4C0B1}
   </section>
 </div>
 
+<!-- VISUALIZA TU DISEÑO -->
+<div class="view" data-view="estudio" hidden>
+  <section class="band verde compacta">
+    <div class="wrap stack">
+      <p class="eyebrow">Visualiza tu diseño</p>
+      <h2>Sube tu imagen y mírala en el producto, en 3D</h2>
+      <p class="lead">Elige entre 13 productos, ajusta tu diseño y gíralo para verlo por todos lados. Cuando te guste, agrégalo a tu pedido y lo afinamos contigo.</p>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap es">
+      <div class="es-stage" id="esStage">
+        <canvas id="esView" aria-label="Vista 3D del producto. Arrastra para girar y usa la rueda o dos dedos para acercar."></canvas>
+        <div class="es-load" id="esLoad">Cargando el estudio 3D…</div>
+        <div class="es-hud es-top"><span class="es-chip" id="esTitle">Taza 11 oz</span><div class="es-views" id="esViews" role="group" aria-label="Vistas"></div></div>
+        <div class="es-hud es-bot"><div class="es-views"><button type="button" id="esSpin" aria-pressed="false">Girar</button><button type="button" id="esShot2" onclick="document.getElementById('esShot').click()">Descargar imagen</button></div></div>
+        <div class="es-drop">Suelta tu imagen aquí</div>
+      </div>
+      <div class="es-panel">
+        <div>
+          <h3>1 · Tu diseño</h3>
+          <label class="es-up" for="esFile"><img id="esThumb" alt=""><span><b id="esFname">Diseño de ejemplo</b><small id="esFdims">Haz clic o arrastra una imagen (PNG, JPG o SVG)</small></span></label>
+          <input type="file" id="esFile" accept="image/*">
+          <button type="button" class="btn borde" id="esDemo" style="margin-top:8px;padding:6px 14px;font-size:.78rem">Volver al ejemplo</button>
+        </div>
+        <div><h3>2 · Producto</h3><div class="es-prods" id="esProds"></div></div>
+        <div>
+          <h3>3 · Ajuste del diseño</h3>
+          <div class="es-row" id="esSizeRow" hidden><span>Formato (cm)</span><select id="esSize"></select></div>
+          <div class="es-row" id="esOrientRow" hidden><span>Orientación</span><div class="es-seg"><label><input type="radio" name="esOrient" value="v" checked>Vertical</label><label><input type="radio" name="esOrient" value="h">Horizontal</label></div></div>
+          <div class="es-row"><span>Encaje</span><div class="es-seg"><label><input type="radio" name="esFit" value="cover" checked>Cubrir</label><label><input type="radio" name="esFit" value="contain">Contener</label><label><input type="radio" name="esFit" value="stretch">Estirar</label></div></div>
+          <div class="es-row"><span>Escala</span><input type="range" id="esScale" min="20" max="250" value="100" aria-label="Escala"></div>
+          <div class="es-row"><span>Mover ↔</span><input type="range" id="esOx" min="-50" max="50" value="0" aria-label="Mover horizontal"></div>
+          <div class="es-row"><span>Mover ↕</span><input type="range" id="esOy" min="-50" max="50" value="0" aria-label="Mover vertical"></div>
+          <div class="es-row"><span>Rotar</span><select id="esRot"><option value="0">0°</option><option value="90">90°</option><option value="180">180°</option><option value="270">270°</option></select></div>
+          <div class="es-row"><span>Fondo del área</span><select id="esBg"><option value="none">Sin fondo (color del producto)</option><option value="#ffffff">Blanco</option><option value="#D6D2C4">Arena</option><option value="#1D3C34">Verde CHAKA</option><option value="#C07D58">Terracota</option></select></div>
+        </div>
+        <div>
+          <h3>4 · Producto y escena</h3>
+          <div class="es-row" id="esVarRow"><span id="esVarLabel">Color</span><select id="esVariant"></select></div>
+          <div class="es-row" id="esCalorRow" hidden><span>Temperatura</span><input type="range" id="esCalor" min="0" max="100" value="100" aria-label="Temperatura del líquido"></div>
+          <div class="es-row" id="esEdgeRow" hidden><span>Bordes</span><select id="esEdge"><option value="mirror">Espejo de la imagen</option><option value="#F4F2EC">Blanco</option><option value="#1D3C34">Verde CHAKA</option><option value="#D6D2C4">Arena</option></select></div>
+          <div class="es-row"><span>Fondo</span><select id="esScene"><option value="#E6E3DA">Estudio arena</option><option value="#F4F3EF">Estudio blanco</option><option value="#1D3C34">Bosque (verde)</option><option value="#C9A58C">Atardecer (terracota)</option></select></div>
+        </div>
+        <div class="es-ficha" aria-live="polite"><h3 style="margin-bottom:8px">Ficha de impresión</h3><dl id="esSpec"></dl><p class="nota" id="esNote" style="margin-top:10px"></p></div>
+        <div>
+          <div class="es-acc">
+            <button type="button" class="btn verde wide" id="esAdd">Agregar a mi pedido</button>
+            <button type="button" class="btn borde" id="esShot">Descargar imagen</button>
+            <button type="button" class="btn borde" id="esTpl">Plantilla</button>
+          </div>
+          <p class="status" id="esStatus" role="status" style="margin-top:8px"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="band blanco">
+    <div class="wrap stack" style="gap:24px">
+      <div class="stack">
+        <p class="eyebrow">Fotografía de producto</p>
+        <h2>Así se ven en foto</h2>
+        <p class="lead">Renders fotorrealistas de todo el catálogo, hechos en 3D con luz de estudio. Con tu diseño los preparamos igual para que veas el resultado antes de producir.</p>
+      </div>
+      <div class="galeria">
+        <figure><img src="estudio/fotos/taza.jpg" alt="Taza 11 oz con diseño de muestra CHAKA" loading="lazy" width="800" height="800"><figcaption>Taza 11 oz</figcaption></figure>
+        <figure><img src="estudio/fotos/tazon.jpg" alt="Tazón 15 oz con diseño de muestra CHAKA" loading="lazy" width="800" height="800"><figcaption>Tazón 15 oz</figcaption></figure>
+        <figure><img src="estudio/fotos/taza_magica_frio.jpg" alt="Taza mágica en frío con diseño de muestra CHAKA" loading="lazy" width="800" height="800"><figcaption>Taza mágica en frío</figcaption></figure>
+        <figure><img src="estudio/fotos/taza_magica_caliente.jpg" alt="Taza mágica con líquido caliente con diseño de muestra CHAKA" loading="lazy" width="800" height="800"><figcaption>Taza mágica con líquido caliente</figcaption></figure>
+        <figure><img src="estudio/fotos/schopero.jpg" alt="Schopero empavonado con diseño de muestra CHAKA" loading="lazy" width="800" height="800"><figcaption>Schopero empavonado</figcaption></figure>
+        <figure><img src="estudio/fotos/lienzo.jpg" alt="Lienzo bastidor con diseño de muestra CHAKA" loading="lazy" width="800" height="800"><figcaption>Lienzo bastidor</figcaption></figure>
+        <figure><img src="estudio/fotos/chapita.jpg" alt="Chapita 58 mm con diseño de muestra CHAKA" loading="lazy" width="800" height="800"><figcaption>Chapita 58 mm</figcaption></figure>
+        <figure><img src="estudio/fotos/llavero_destapador.jpg" alt="Chapita llavero destapador con diseño de muestra CHAKA" loading="lazy" width="800" height="800"><figcaption>Chapita llavero destapador</figcaption></figure>
+        <figure><img src="estudio/fotos/llavero_espejo.jpg" alt="Chapita llavero espejo con diseño de muestra CHAKA" loading="lazy" width="800" height="800"><figcaption>Chapita llavero espejo</figcaption></figure>
+        <figure><img src="estudio/fotos/mousepad.jpg" alt="Mousepad con diseño de muestra CHAKA" loading="lazy" width="800" height="800"><figcaption>Mousepad</figcaption></figure>
+        <figure><img src="estudio/fotos/funda.jpg" alt="Funda notebook con diseño de muestra CHAKA" loading="lazy" width="800" height="800"><figcaption>Funda notebook</figcaption></figure>
+        <figure><img src="estudio/fotos/polera.jpg" alt="Polera con diseño de muestra CHAKA" loading="lazy" width="800" height="800"><figcaption>Polera</figcaption></figure>
+        <figure><img src="estudio/fotos/poleron.jpg" alt="Polerón canguro con diseño de muestra CHAKA" loading="lazy" width="800" height="800"><figcaption>Polerón canguro</figcaption></figure>
+        <figure><img src="estudio/fotos/frasco.jpg" alt="Frasco Tierra de Composta con diseño de muestra CHAKA" loading="lazy" width="800" height="800"><figcaption>Frasco Tierra de Composta</figcaption></figure>
+      </div>
+      <p class="nota">Imágenes generadas por computador con un diseño de muestra CHAKA. Los colores reales pueden variar levemente según el material y la técnica de impresión.</p>
+    </div>
+  </section>
+</div>
+
 <!-- PERSONALIZA -->
 <div class="view" data-view="personaliza" hidden>
   <section class="band verde">
@@ -405,7 +548,7 @@ footer p{font-size:.88rem;color:#C4C0B1}
         <p class="lead">Queremos que seas parte del proceso creativo. Así funciona un pedido a medida.</p>
       </div>
       <ol class="steps">
-        <li><h3>Elige el producto</h3><p>Polera, taza, chapita, sticker, imán, llavero o mousepad.</p></li>
+        <li><h3>Elige el producto</h3><p>Polera, polerón, taza, tazón, taza mágica, schopero, chapita, llavero, mousepad, funda y más. <a href="#estudio">Míralo en 3D</a>.</p></li>
         <li><h3>Cuéntanos la idea</h3><p>Una imagen, una frase o la historia que quieres regalar.</p></li>
         <li><h3>Aprueba el diseño</h3><p>Te mostramos una propuesta y la ajustamos contigo.</p></li>
         <li><h3>Lo producimos</h3><p>Con serigrafía, vinil o sublimación, según el producto. Entrega en 5 a 7 días hábiles.</p></li>
@@ -613,6 +756,7 @@ function lineaPedido(n){const p=precios[n];if(!p)return'• '+n;
   const v=p.promo&&p.promo.precio?p.promo.precio:p.precio;
   return `• ${n}${p.sku?' ('+p.sku+')':''}${v?' · '+clp(v)+' c/u':''}`;}
 function toggle(n){cart.has(n)?cart.delete(n):cart.add(n);render();update();}
+window.chakaPedido={agregar(n){if(!cart.has(n))toggle(n);}};
 grid.addEventListener('click',e=>{const b=e.target.closest('.add');if(b)toggle(b.dataset.n);});
 document.querySelectorAll('.add-direct').forEach(b=>b.addEventListener('click',()=>toggle(b.dataset.n)));
 const list=document.getElementById('list'),msg=document.getElementById('msg'),idea=document.getElementById('idea'),nombre=document.getElementById('nombre');
@@ -640,6 +784,7 @@ function route(){
   links.forEach(a=>a.getAttribute('href')==='#'+actual?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   nav.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');
   window.scrollTo(0,0);bar();
+  if(actual==='estudio'&&!window.__estudioCargado){window.__estudioCargado=true;const s=document.createElement('script');s.src='estudio/estudio.js';document.body.appendChild(s);}
 }
 menuBtn.addEventListener('click',()=>{const o=nav.classList.toggle('open');menuBtn.setAttribute('aria-expanded',o);});
 addEventListener('hashchange',route);

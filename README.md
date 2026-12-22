@@ -3,10 +3,24 @@
 Sitio estático (HTML + CSS + JS, sin compilación). Se publica tal cual con GitHub Pages.
 
 ```
-index.html      ← la página completa (7 secciones por #ancla)
-precios.json    ← precios exportados desde el programa CHAKA
-logos/          ← logos oficiales del brandbook
+index.html              ← la página completa (8 secciones por #ancla)
+precios.json            ← precios exportados desde el programa CHAKA
+logos/                  ← logos oficiales del brandbook
+estudio/estudio.js      ← estudio 3D de la pestaña «Visualiza tu diseño» (#estudio)
+estudio/fotos/          ← renders fotorrealistas de la galería «Así se ven en foto»
+herramientas/generador-mockups/  ← generador de fotos de producto en Blender (uso interno, no se publica en la web)
 ```
+
+## Pestaña «Visualiza tu diseño»
+El cliente sube su imagen y la ve en 3D sobre 13 productos (taza, tazón, taza mágica, schopero,
+lienzo, chapita, llaveros destapador y espejo, mousepad, funda de notebook, polera, polerón y frasco).
+Puede ajustar el encuadre, revisar la resolución de impresión, descargar la imagen o una plantilla
+y **agregar el producto a su pedido**, que llega al mensaje de WhatsApp de «Personaliza».
+
+- three.js se carga desde jsDelivr **solo al abrir la pestaña**, así el resto del sitio no se hace más pesado.
+- Para cambiar productos, medidas o colores: objeto `P` al inicio de `estudio/estudio.js`.
+- Para renovar las fotos de la galería: genera nuevos renders con el generador y reemplaza los JPG de
+  `estudio/fotos/` (800 × 800 px, mismos nombres).
 
 ## Actualizar precios
 1. En el programa CHAKA: Catálogo → **⬆ Precios para la web**.
