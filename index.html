@@ -292,6 +292,18 @@ textarea{min-height:96px;resize:vertical}
 .es-nav{display:flex;gap:8px;justify-content:space-between;border-top:1px solid var(--linea);padding-top:14px}
 .es-nav #esSig{margin-left:auto}
 .es-panel .status:empty{display:none}
+.entrega{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.entrega figure{margin:0;display:flex;flex-direction:column;gap:14px}
+.entrega img{width:100%;height:auto;aspect-ratio:5/4;object-fit:cover;border-radius:10px;display:block}
+.entrega h3{font-family:var(--titulos);font-size:1.35rem;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.entrega figcaption p{color:#C4C0B1;margin:0}
+.nivel{font-family:var(--titulos);font-weight:700;font-size:.7rem;letter-spacing:.16em;padding:4px 10px;border-radius:99px;background:var(--arena);color:var(--verde)}
+.nivel.t{background:var(--terracota);color:var(--verde)}
+.entrega-det{display:grid;grid-template-columns:1.25fr 1fr 1.1fr;gap:28px;align-items:center}
+.entrega-det img{width:100%;height:auto;border-radius:10px;display:block}
+.entrega-det ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:10px;color:#C4C0B1}
+.entrega-det strong{color:var(--arena);font-weight:500}
+@media (max-width:760px){.entrega,.entrega-det{grid-template-columns:1fr}}
 .band.compacta{padding-block:clamp(30px,4.5vw,52px)}
 .galeria{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
 .galeria figure{margin:0;background:var(--papel);border:1px solid var(--linea);border-radius:16px;overflow:hidden}
@@ -490,6 +502,41 @@ footer p{font-size:.88rem;color:#C4C0B1}
       </div>
       <div class="grid" id="grid"></div>
       <p class="nota"><span id="actualizado">Precios por confirmar: escríbenos y te cotizamos.</span> Las imágenes son provisorias mientras preparamos la fotografía real de cada producto.</p>
+    </div>
+  </section>
+  <section class="band verde" aria-labelledby="entregaTitulo">
+    <div class="wrap stack" style="gap:32px">
+      <div class="stack">
+        <p class="eyebrow">Packaging de entrega</p>
+        <h2 id="entregaTitulo">Así llega tu regalo</h2>
+        <p class="lead">Cada pedido sale envuelto con identidad CHAKA: una caja blanca con faja para las tazas y una bolsa kraft timbrada a mano. Si tu regalo es personalizado, suma un detalle con tu diseño y su nombre.</p>
+      </div>
+      <div class="entrega">
+        <figure>
+          <img src="img/packaging/catalogo.jpg" alt="Caja blanca con faja verde CHAKA y timbre circular, junto a una bolsa kraft timbrada con el logo y una etiqueta colgante" loading="lazy" width="1200" height="960">
+          <figcaption class="stack" style="gap:6px">
+            <h3><span class="nivel">Catálogo</span> Envoltorio de marca</h3>
+            <p>Caja con faja verde y timbre «Hecho en Chile». Bolsa kraft con el logo timbrado y etiqueta colgante con cordel de yute.</p>
+          </figcaption>
+        </figure>
+        <figure>
+          <img src="img/packaging/personalizado.jpg" alt="La misma caja y bolsa con un sticker Hecho para Camila y el timbre Para y De en la bolsa" loading="lazy" width="1200" height="960">
+          <figcaption class="stack" style="gap:6px">
+            <h3><span class="nivel t">Personalizado</span> Con tu toque</h3>
+            <p>Todo lo anterior, más un sticker «Hecho para…» con una miniatura de tu diseño y el timbre Para / De para escribir la dedicatoria.</p>
+          </figcaption>
+        </figure>
+      </div>
+      <div class="entrega-det">
+        <img src="img/packaging/detalle_caja.jpg" alt="Detalle de la caja: faja sobre la tapa y sticker personalizado en el costado" loading="lazy" width="800" height="800">
+        <img src="img/packaging/detalle_bolsa.jpg" alt="Detalle del timbre de linóleo en tinta verde sobre papel kraft" loading="lazy" width="640" height="597">
+        <ul>
+          <li><strong>Timbrado a mano</strong> con tinta verde: cada bolsa queda un poco distinta.</li>
+          <li><strong>Materiales nobles:</strong> cartón, papel kraft y cordel de yute.</li>
+          <li><strong>Lista para regalar:</strong> la etiqueta trae espacio para escribir para quién es y de parte de quién.</li>
+        </ul>
+      </div>
+      <p class="nota" style="color:#C4C0B1">Imágenes de referencia generadas por computador. El timbrado es artesanal, así que la tinta puede variar en cada pieza.</p>
     </div>
   </section>
 </div>
